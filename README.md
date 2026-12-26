@@ -5,6 +5,7 @@ A small notes app, used only to test how [tmb](https://github.com/trustmybot/tmb
 ```bash
 python3 -m notes add "buy milk"
 python3 -m notes list
+python3 -m notes backup
 ```
 
 Run the tests:
