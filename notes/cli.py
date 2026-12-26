@@ -27,7 +27,10 @@ def main(args, out=sys.stdout):
 
 
 def describe(note):
-    """Return a note's line in the list, its date in local time if it has one."""
+    """Return a note's line in the list.
+
+    The date is in local time, if the note has one.
+    """
     parts = [str(note["id"])]
     if "added" in note:
         added = datetime.fromisoformat(note["added"]).astimezone()
