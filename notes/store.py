@@ -1,6 +1,7 @@
 """Keep the notes in a JSON file."""
 
 import json
+from datetime import datetime
 from pathlib import Path
 
 
@@ -20,6 +21,7 @@ class Store:
     def add(self, text):
         """Add a note and return it."""
         notes = self.all()
-        note = {"id": len(notes) + 1, "text": text}
+        added = datetime.now().astimezone().isoformat(timespec="seconds")
+        note = {"id": len(notes) + 1, "text": text, "added": added}
         self.path.write_text(json.dumps([*notes, note]))
         return note

@@ -3,6 +3,7 @@
 import argparse
 import os
 import sys
+from datetime import datetime
 
 from notes.store import Store
 
@@ -21,5 +22,15 @@ def main(args, out=sys.stdout):
         out.write(f"added {note['id']}\n")
     else:
         for note in store.all():
-            out.write(f"{note['id']} {note['text']}\n")
+            out.write(f"{describe(note)}\n")
     return 0
+
+
+def describe(note):
+    """Return a note's line in the list, its date in local time if it has one."""
+    parts = [str(note["id"])]
+    if "added" in note:
+        added = datetime.fromisoformat(note["added"]).astimezone()
+        parts.append(added.strftime("%Y-%m-%d %H:%M"))
+    parts.append(note["text"])
+    return " ".join(parts)
