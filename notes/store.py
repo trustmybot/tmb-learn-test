@@ -16,7 +16,8 @@ class Store:
         """Return every note."""
         if not self.path.exists():
             return []
-        return json.loads(self.path.read_text())
+        text = self.path.read_text()
+        return json.loads(text) if text.strip() else []
 
     def add(self, text):
         """Add a note and return it."""
