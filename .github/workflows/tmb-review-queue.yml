@@ -1,0 +1,8 @@
+name: tmb/review in the merge queue
+on: merge_group
+jobs:
+  tmb-review:
+    name: tmb/review
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "The pull request had its tmb/review before it entered the queue"
